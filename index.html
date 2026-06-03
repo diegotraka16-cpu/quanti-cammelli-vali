@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanti cammelli vali? 🐫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand-1: #fceabb;
+    --sand-2: #f8b500;
+    --terra: #b35900;
+    --terra-deep: #7a3e00;
+    --cream: #fff9ef;
+    --ink: #3d2b1f;
+    --gold: #e8941a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffd56b 0%, #ff9a56 45%, #c1440e 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+  }
+
+  /* Sole */
+  .sun {
+    position: fixed;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6d6 0%, #ffe07a 55%, rgba(255,224,122,0) 72%);
+    filter: blur(2px);
+    animation: pulse 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes pulse { 0%,100%{transform:translateX(-50%) scale(1);} 50%{transform:translateX(-50%) scale(1.08);} }
+
+  /* Dune */
+  .dunes {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .dunes svg { display: block; width: 100%; height: auto; }
+
+  /* Cammelli che camminano */
+  .caravan {
+    position: fixed;
+    bottom: 38px;
+    left: -120px;
+    font-size: 2rem;
+    z-index: 1;
+    animation: walk 24s linear infinite;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.25));
+  }
+  @keyframes walk {
+    from { left: -120px; }
+    to { left: 105%; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(90,40,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.6);
+    max-width: 520px;
+    width: 100%;
+    padding: 40px 38px 34px;
+    backdrop-filter: blur(4px);
+    animation: rise 0.7s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes rise { from{opacity:0; transform:translateY(30px) scale(.97);} to{opacity:1; transform:none;} }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--terra);
+    background: #ffe8c2;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.05;
+    color: var(--terra-deep);
+    margin-bottom: 8px;
+  }
+  h1 .em { color: var(--gold); }
+  .sub {
+    color: #8a6d3b;
+    font-size: 0.98rem;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .field { margin-bottom: 18px; position: relative; }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--terra-deep);
+    margin-bottom: 8px;
+  }
+  label .ico { font-size: 1.05rem; }
+
+  select, input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #f1d4a0;
+    border-radius: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fffdf8;
+    transition: border-color .2s, box-shadow .2s, transform .1s;
+    appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b35900' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 42px;
+    cursor: pointer;
+  }
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(232,148,26,0.18);
+  }
+
+  button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffb648, #ff7a18 60%, #f25c05);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .3px;
+    box-shadow: 0 10px 24px rgba(242,92,5,0.4);
+    transition: transform .12s, box-shadow .2s, filter .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(242,92,5,0.5); filter: brightness(1.05); }
+  button:active { transform: translateY(0) scale(.99); }
+
+  .result {
+    margin-top: 26px;
+    text-align: center;
+    padding: 26px 22px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fff4e0, #ffe7c0);
+    border: 2px dashed #f0a830;
+    opacity: 0;
+    transform: scale(.9);
+    height: 0;
+    overflow: hidden;
+    padding-top: 0; padding-bottom: 0;
+    transition: opacity .4s ease;
+  }
+  .result.show {
+    opacity: 1;
+    transform: scale(1);
+    height: auto;
+    padding: 26px 22px;
+    animation: pop .5s cubic-bezier(.2,1.3,.4,1);
+  }
+  @keyframes pop { 0%{transform:scale(.8);} 60%{transform:scale(1.04);} 100%{transform:scale(1);} }
+
+  .verdict {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--terra);
+    margin-bottom: 6px;
+  }
+  .camels-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--terra-deep);
+    line-height: 1;
+  }
+  .camels-num small { font-size: 1.4rem; color: var(--gold); font-weight: 600; }
+  .bar {
+    height: 14px;
+    background: #f3dcb4;
+    border-radius: 999px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffb648, #f25c05);
+    transition: width 1s cubic-bezier(.2,.9,.3,1);
+  }
+  .camels-emoji {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    word-break: break-word;
+    max-height: 110px;
+    overflow: hidden;
+  }
+  .msg { margin-top: 14px; color: #6b5535; font-style: italic; font-size: .98rem; }
+
+  .footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 18px;
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    font-size: .8rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,.2);
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .card { padding: 30px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="caravan">🐫🐪🐫</div>
+
+  <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+    <div class="card">
+      <span class="badge">🐫 Bazar del deserto</span>
+      <h1>Quanti <span class="em">cammelli</span> vali?</h1>
+      <p class="sub">Compila i tuoi dati e scopri il tuo valore reale… in cammelli sonanti.</p>
+
+      <div class="field">
+        <label><span class="ico">🌍</span> Nazionalità</label>
+        <select id="nazionalita">
+          <option value="">Scegli la tua nazionalità...</option>
+          <option>Italiana</option>
+          <option>Spagnola</option>
+          <option>Francese</option>
+          <option>Portoghese</option>
+          <option>Tedesca</option>
+          <option>Inglese</option>
+          <option>Marocchina</option>
+          <option>Messicana</option>
+          <option>Argentina</option>
+          <option>Colombiana</option>
+          <option>Statunitense</option>
+          <option>Brasiliana</option>
+          <option>Giapponese</option>
+          <option>Cinese</option>
+          <option>Altra</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label><span class="ico">✍️</span> Scegli il tuo nome</label>
+        <select id="nome">
+          <option value="">Scegli il tuo nome...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label><span class="ico">📏</span> Altezza (cm)</label>
+        <input type="number" id="altezza" placeholder="Es: 170" min="0">
+      </div>
+
+      <div class="field">
+        <label><span class="ico">🎂</span> Età</label>
+        <input type="number" id="eta" placeholder="Es: 25" min="0">
+      </div>
+
+      <div class="field">
+        <label><span class="ico">💇</span> Colore dei capelli</label>
+        <select id="capelli">
+          <option value="">Scegli...</option>
+          <option>Castani</option>
+          <option>Biondi</option>
+          <option>Rossi</option>
+          <option>Neri</option>
+          <option>Grigi</option>
+        </select>
+      </div>
+
+      <button onclick="calcola()">Calcola i miei cammelli 🐪</button>
+
+      <div class="result" id="result">
+        <div class="verdict" id="verdict"></div>
+        <div class="camels-num" id="num"></div>
+        <div class="bar"><div class="bar-fill" id="barfill"></div></div>
+        <div class="camels-emoji" id="emoji"></div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+    <div class="footer">Fatto con 🧡 nel deserto · Solo per divertimento</div>
+  </div>
+
+<script>
+  const MAX = 120;
+
+  // ~50 nomi in ordine alfabetico
+  const nomi = [
+    "Adriano", "Alba", "Alessandro", "Anna", "Andrea", "Arianna", "Beatrice",
+    "Bruno", "Carla", "Carlo", "Chiara", "Cristina", "Daniela", "Davide",
+    "Diego", "Elena", "Elsa", "Emma", "Federico", "Gabriele", "Gloria",
+    "Hugo", "Ines", "Irene", "Ivan", "Jacopo", "Giorgio", "Giulia", "Laura",
+    "Lucia", "Manuele", "Marco", "Maria", "Marta", "Matteo", "Michele",
+    "Natalia", "Nicola", "Noa", "Oscar", "Paolo", "Paola", "Raul",
+    "Rosa", "Ruben", "Sara", "Sergio", "Sofia", "Valentina", "Vittorio"
+  ];
+
+  const selNome = document.getElementById("nome");
+  nomi.forEach(n => {
+    const o = document.createElement("option");
+    o.textContent = n;
+    selNome.appendChild(o);
+  });
+
+  // Nomi "premiati" che danno sempre il massimo
+  const premiati = ["arianna", "diego"];
+
+  function calcola() {
+    const nome = document.getElementById("nome").value;
+    const nazionalita = document.getElementById("nazionalita").value;
+
+    if (!nazionalita) { alert("🌍 Scegli la tua nazionalità!"); return; }
+    if (!nome) { alert("✍️ Scegli il tuo nome!"); return; }
+
+    let cammelli = 36;
+    if (premiati.includes(nome.trim().toLowerCase())) {
+      cammelli = MAX;
+    }
+
+    const verdict = document.getElementById("verdict");
+    const num = document.getElementById("num");
+    const emoji = document.getElementById("emoji");
+    const msg = document.getElementById("msg");
+    const barfill = document.getElementById("barfill");
+
+    num.innerHTML = cammelli + '<small>/' + MAX + '</small>';
+    emoji.textContent = "🐫".repeat(cammelli);
+
+    if (cammelli === MAX) {
+      verdict.textContent = "Tesoro inestimabile 👑";
+      msg.textContent = "Incredibile! Vali un'autentica fortuna: nessuno al bazar può permettersi un simile prezzo. 🎉";
+    } else {
+      verdict.textContent = "Un buon affare 🐪";
+      msg.textContent = "Niente male davvero! Un valore molto rispettabile sotto il sole del deserto. 😄";
+    }
+
+    const res = document.getElementById("result");
+    res.classList.add("show");
+    barfill.style.width = "0%";
+    requestAnimationFrame(() => {
+      setTimeout(() => { barfill.style.width = (cammelli / MAX * 100) + "%"; }, 60);
+    });
+    res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+</script>
+</body>
+</html>
